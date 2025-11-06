@@ -1,166 +1,96 @@
-<!doctype html>
-<html lang="bn">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>News Ticker — This movie uploading soon!</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>This Movie Uploading Soon</title>
   <style>
-    :root{
-      --bg: #0f1724;
-      --bar-bg: #071029;
+    :root {
+      --bg: #070c1a;
       --accent: #ffcc00;
       --text: #ffffff;
-      --height: 56px;
-      --speed: 18s; /* যত কম হবে তত দ্রুত স্ক্রল করবে */
+      --speed: 18s;
     }
 
-    *{box-sizing:border-box;margin:0;padding:0}
-
-    body{
-      min-height:100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
-      background: linear-gradient(180deg,#0a0f1a 0%, #071026 100%);
-      color:var(--text);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding-bottom: calc(var(--height) + 24px); /* টিকার নিচে কিছু জায়গা রাখার জন্য */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .content{
-      max-width:900px;
-      text-align:center;
+    body {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0a1024 0%, #050910 100%);
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      overflow: hidden;
     }
 
-    h1{
-      font-size:20px;
-      margin-bottom:12px;
-      color:#dfe7f0;
+    h1 {
+      font-size: 3em;
+      text-align: center;
+      color: var(--accent);
+      text-shadow: 0 0 25px rgba(255, 204, 0, 0.4);
+      letter-spacing: 2px;
+      animation: fadeIn 2s ease-in-out infinite alternate;
     }
 
-    p{opacity:0.85}
-
-    /* --- Ticker --- */
-    .ticker-wrap{
-      position: fixed;
-      left:0;
-      right:0;
-      bottom:0;
-      height:var(--height);
-      background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.1));
-      display:flex;
-      align-items:center;
-      padding:8px 12px;
-      z-index:9999;
-      box-shadow: 0 -6px 24px rgba(2,6,23,0.6);
-      backdrop-filter: blur(6px);
+    @keyframes fadeIn {
+      from { opacity: 0.6; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    .ticker{
-      width:100%;
-      overflow:hidden;
-      display:flex;
-      align-items:center;
-      gap:12px;
+    /* News ticker bar */
+    .ticker-wrap {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 50px;
+      background: rgba(0,0,0,0.4);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      border-top: 2px solid var(--accent);
+      backdrop-filter: blur(4px);
     }
 
-    .ticker .label{
-      flex: 0 0 auto;
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      background: linear-gradient(180deg, rgba(255,204,0,0.12), rgba(255,204,0,0.04));
-      color:var(--accent);
-      padding:8px 14px;
-      font-weight:700;
-      border-radius:8px;
-      margin-right:10px;
-      font-size:14px;
+    .ticker {
+      width: 100%;
+      white-space: nowrap;
+      animation: scrollLeft var(--speed) linear infinite;
+      color: #fff;
+      font-weight: 600;
+      font-size: 18px;
     }
 
-    .ticker__move{
-      display:inline-block;
-      white-space:nowrap;
-      /* animation will be applied to the inner moving track */
-      overflow:visible;
-      font-size:16px;
-      color:#f3f6fb;
-    }
-
-    .ticker__track{
-      display:inline-block;
-      padding-left: 100%; /* start off-screen to the right */
-      animation: scroll-left var(--speed) linear infinite;
-    }
-
-    /* Duplicate text so it appears continuous on short texts */
-    .ticker__item{
-      display:inline-block;
-      padding:0 40px;
-      border-right:1px solid rgba(255,255,255,0.04);
-      margin-right:8px;
-      line-height:1;
-      font-weight:600;
-    }
-
-    @keyframes scroll-left{
-      0% { transform: translateX(0); }
+    @keyframes scrollLeft {
+      0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
     }
 
-    /* pause on hover */
-    .ticker__move:hover .ticker__track { animation-play-state: paused; cursor:default; }
-
-    /* Responsive */
-    @media (max-width:520px){
-      :root{--height:48px; --speed:12s}
-      .ticker .label{font-size:12px;padding:6px 10px}
-      .ticker__item{padding:0 24px;font-size:14px}
+    .ticker span {
+      padding: 0 50px;
+      color: var(--accent);
     }
+
   </style>
 </head>
 <body>
-  <div class="content" aria-hidden="false">
-    <h1>News Ticker Example</h1>
-    <p>টারকে নিচে মুভিং বার হিসেবে দেখানো হয়েছে। মাউস hover করলেই স্ক্রল থামে।</p>
-  </div>
 
-  <!-- ====== TICKER ====== -->
-  <div class="ticker-wrap" role="region" aria-label="সংবাদ টিকার">
-    <div class="ticker" aria-live="polite" role="status">
-      <div class="label">Breaking</div>
+  <h1>This Movie Uploading Soon!</h1>
 
-      <!-- .ticker__move holds the animated track -->
-      <div class="ticker__move" title="This movie uploading soon !">
-        <!-- .ticker__track will be animated. 
-             For a seamless loop we place the same set of items twice. -->
-        <div class="ticker__track" aria-hidden="false">
-          <span class="ticker__item">This movie uploading soon !</span>
-          <span class="ticker__item">This movie uploading soon !</span>
-          <span class="ticker__item">This movie uploading soon !</span>
-        </div>
-
-        <!-- duplicate track for continuous scroll -->
-        <div class="ticker__track" aria-hidden="true">
-          <span class="ticker__item">This movie uploading soon !</span>
-          <span class="ticker__item">This movie uploading soon !</span>
-          <span class="ticker__item">This movie uploading soon !</span>
-        </div>
-      </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🔥 This movie uploading soon! Stay tuned for the release! 🔥</span>
+      <span>🎬 Coming soon to CineDrop — New movies every week! 🎬</span>
+      <span>⭐ This movie uploading soon! Stay tuned for the release! ⭐</span>
     </div>
   </div>
 
-  <script>
-    // Optional JS to let user change text quickly (example).
-    // You can remove this script if not needed.
-    (function(){
-      // If you want to change the text dynamically, update items here.
-      // Example:
-      // const newText = "New announcement: Release at 12:00 AM!";
-      // document.querySelectorAll('.ticker__item').forEach(el => el.textContent = newText);
-
-      // Nothing required for basic operation.
-    })();
-  </script>
 </body>
 </html>
